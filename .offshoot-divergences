@@ -45,7 +45,7 @@ README.md                                       Mandalas' README: the project, i
 package.json                                    Mandalas' name, version and workspace scripts (the common library)
 pnpm-lock.yaml                                  the lockfile of Mandalas' own packages and dependencies
 pnpm-workspace.yaml                             the common library in the workspace, an optional native addon removed
-scripts/run-e2e-tests.sh                        Mandalas' own e2e script: its chain, its deploy and its mint and burn suites
+scripts/run-e2e-tests.sh                        Mandalas' own e2e script: its chain, its deploy, its mint and burn suites, and a build with no burner wallet (its one injected wallet)
 
 # The contracts: MandalaToken as deployed
 contracts/.env                                  the dev faucet's claim covers a mint's price and its buffer
@@ -56,7 +56,6 @@ contracts/test/js/utils/index.ts                the fixtures deploy MandalaToken
 
 # The web package
 web/.env                                        the ENS node Mandalas reads names from
-web/.env.localhost                              the local chain in the notation the app resolves, as this app's dev stack runs it
 web/package.json                                Mandalas' name, the common library, tsx, and its serve port
 web/playwright.config.ts                        Mandalas' own e2e config: its mint and burn suites, its port
 web/src/web-config.json                         the brand: Mandalas' name, description, URLs and identity links

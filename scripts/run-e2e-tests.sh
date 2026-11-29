@@ -43,6 +43,18 @@ export MNEMONIC="$TEST_MNEMONIC"
 export ETH_NODE_URI_localhost="$RPC_URL"
 export PUBLIC_NODE_URL="$RPC_URL"
 
+# NO BURNER WALLET in the e2e build, while `pnpm start` keeps it.
+#
+# web/.env.localhost sets PUBLIC_USE_BURNER_WALLET (and the addresses it may
+# impersonate), as the template's does, so the dev stack offers the burner. These
+# suites inject ONE wallet of their own (web/e2e/fixtures/wallet.ts); a burner
+# announces itself as a second EIP-6963 provider, the wallet picker then offers
+# both and the connect flow stalls on "Loading Connect" (mint.spec.ts times out).
+# Pinned EMPTY here because exported shell env outranks every .env file in ldenv,
+# an empty value included, the same precedence the overrides above rely on.
+export PUBLIC_USE_BURNER_WALLET=
+export PUBLIC_IMPERSONATE_ADDRESSES=
+
 STARTED_NODE=""
 # The node's PROCESS GROUP, which is what cleanup kills. `pnpm contracts:node:local`
 # is a chain of wrappers (pnpm -> pnpm -> ldenv -> hardhat), and killing the
