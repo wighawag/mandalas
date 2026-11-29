@@ -198,7 +198,7 @@
 						<div id={nft.id.toString()} class="space-y-4 p-8">
 							<div class="aspect-w-3 aspect-h-2">
 								{#if nft.error}
-									Error: {nft.error}
+									<span class="wrap-anywhere">Error: {nft.error}</span>
 								{:else if nft.image}
 									<img
 										style="image-rendering: pixelated;"
