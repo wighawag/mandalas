@@ -112,7 +112,7 @@
 		class="mx-auto flex h-full w-full flex-col items-center justify-center px-4 py-8"
 	>
 		{#if $randomTokens.error}
-			<div class="text-destructive">
+			<div class="wrap-anywhere text-destructive">
 				Error: {formatError($randomTokens.error)}
 			</div>
 		{:else if $randomTokens.tokens.length === 0}
@@ -135,7 +135,7 @@
 						<div id={nft.id} class="p-4 sm:p-6">
 							<div class="aspect-w-3 aspect-h-2">
 								{#if nft.error}
-									Error: {nft.error}
+									<span class="wrap-anywhere">Error: {nft.error}</span>
 								{:else if nft.image}
 									<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 									<!-- svelte-ignore a11y_click_events_have_key_events -->
