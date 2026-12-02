@@ -78,6 +78,7 @@ web/src/routes/+page.svelte                     Mandalas' home page: the browse 
 # The e2e and the unit tests
 web/e2e/routes.ts                               `MAIN_PAGE` is /mandala/ and its contract MandalaToken, its write setApprovalForAll with an address made from the label
 web/e2e/fixtures/stalling-wallet.ts             the wallet picker raced, not awaited: this app announces one wallet, so it connects with no picker
+web/e2e/tests/dev-chain-id.e2e.ts               plain Playwright that sends through the burner itself (over EIP-6963) instead of the template's `connectedPage`, which connects through a /demo page this app does not have; the fresh-id run builds with the burner (scripts/run-e2e-tests.sh)
 web/e2e/tests/escape-hatch.e2e.ts               plain Playwright, not the template's `fixtures/test`, which needs the burner accounts this app's e2e does not offer
 web/e2e/tests/layout-shell.e2e.ts               plain Playwright: every assertion is geometry, no wallet state
 web/e2e/tests/overlays.e2e.ts                   plain Playwright over this app's wallet fixture and its pages; without the stem's case for a page that matches no route, since its server (`ipfs-emulator --only`) serves no SPA fallback, so the app's error page never renders there

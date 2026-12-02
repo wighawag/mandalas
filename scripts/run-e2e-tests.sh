@@ -55,12 +55,21 @@ export PUBLIC_NODE_URL="$RPC_URL"
 export PUBLIC_USE_BURNER_WALLET=
 export PUBLIC_IMPERSONATE_ADDRESSES=
 
-# THE DEV CHAIN ID, pinned EMPTY (31337), for the same reason: a developer's
+# THE DEV CHAIN ID, pinned, for the same reason: a developer's
 # contracts/.env.local may say DEV_CHAIN_ID=fresh (a new chain id on every node
-# start), and exported shell env outranks it. Always empty here, unlike the
-# stem's E2E_DEV_CHAIN_ID: this suite's injected wallet (e2e/fixtures/wallet.ts)
-# is fixed to 31337, and the fresh-id suite is omitted (.offshoot-omissions).
-export DEV_CHAIN_ID=
+# start), and exported shell env outranks it. Empty means 31337, so a default
+# run is deterministic. E2E_DEV_CHAIN_ID runs on another id instead
+# (`pnpm test:e2e:dev-chain-id`), and playwright.config.ts then runs only the
+# suite written for it (e2e/tests/dev-chain-id.e2e.ts). That run, and only that
+# one, builds WITH the burner wallet: the suite sends through the burner, and
+# the mint and burn suites, whose injected wallet must be the only one, do not
+# run in it.
+export E2E_DEV_CHAIN_ID="${E2E_DEV_CHAIN_ID:-}"
+export DEV_CHAIN_ID="$E2E_DEV_CHAIN_ID"
+if [ -n "$E2E_DEV_CHAIN_ID" ]; then
+	export PUBLIC_USE_BURNER_WALLET="$RPC_URL"
+	export PUBLIC_CHAIN_INFO_NODE_URL="$RPC_URL"
+fi
 
 STARTED_NODE=""
 # The node's PROCESS GROUP, which is what cleanup kills. `pnpm contracts:node:local`
