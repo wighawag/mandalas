@@ -51,7 +51,25 @@ export default defineConfig({
 		// failure that names itself.
 		actionTimeout: 30_000,
 	},
-	projects: [{name: 'chromium', use: {...devices['Desktop Chrome']}}],
+	// A run that sets E2E_DEV_CHAIN_ID (scripts/run-e2e-tests.sh then starts its
+	// node on that id and builds with the burner; see `test:e2e:dev-chain-id`)
+	// runs ONLY the suite written for a fresh chain id. The default run leaves
+	// that suite out.
+	projects: process.env.E2E_DEV_CHAIN_ID
+		? [
+				{
+					name: 'dev-chain-id',
+					testMatch: '**/dev-chain-id.e2e.ts',
+					use: {...devices['Desktop Chrome']},
+				},
+			]
+		: [
+				{
+					name: 'chromium',
+					testIgnore: '**/dev-chain-id.e2e.ts',
+					use: {...devices['Desktop Chrome']},
+				},
+			],
 	// An ARRAY: this repo's own server, plus the three `ipfs-gateway-emulator`
 	// servers the inherited service worker gateway suite
 	// (e2e/tests/service-worker-gateway.e2e.ts) navigates to. Ports come from
