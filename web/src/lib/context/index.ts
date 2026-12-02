@@ -8,7 +8,7 @@
  *   it down from upstream forever, so the less it differs the better.
  * - `./app.ts` is THIS app: Mandalas' chain reads, view model, browse grid and
  *   mint flow. It is the half a fork replaces, and the only one it should need
- *   to. It is reached through the `#app-specific` alias (see svelte.config.js),
+ *   to. It is reached through the `#app-specific` import (see web/package.json),
  *   so a fork may keep its half anywhere and point the alias at it.
  *
  * The core builds the app rather than the other way round, because the order

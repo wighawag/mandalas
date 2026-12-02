@@ -1,5 +1,5 @@
 import {defineConfig, devices} from '@playwright/test';
-import {PLAIN_PORT, SW_GATEWAY_PORT} from './e2e/ports';
+import {PATH_GATEWAY_PORT, PLAIN_PORT, SW_GATEWAY_PORT} from './e2e/ports';
 
 const PORT = Number(process.env.E2E_PORT || 4173);
 
@@ -52,7 +52,7 @@ export default defineConfig({
 		actionTimeout: 30_000,
 	},
 	projects: [{name: 'chromium', use: {...devices['Desktop Chrome']}}],
-	// An ARRAY: this repo's own server, plus the two `ipfs-gateway-emulator`
+	// An ARRAY: this repo's own server, plus the three `ipfs-gateway-emulator`
 	// servers the inherited service worker gateway suite
 	// (e2e/tests/service-worker-gateway.e2e.ts) navigates to. Ports come from
 	// e2e/ports.ts so they cannot collide with PORT above.
@@ -76,6 +76,12 @@ export default defineConfig({
 		{
 			command: `pnpm exec ipfs-emulator --gateway sw -d build -p ${SW_GATEWAY_PORT}`,
 			port: SW_GATEWAY_PORT,
+			reuseExistingServer: false,
+			stdout: 'ignore',
+		},
+		{
+			command: `pnpm exec ipfs-emulator --only hash -d build -p ${PATH_GATEWAY_PORT}`,
+			port: PATH_GATEWAY_PORT,
 			reuseExistingServer: false,
 			stdout: 'ignore',
 		},
