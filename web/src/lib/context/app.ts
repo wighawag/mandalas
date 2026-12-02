@@ -37,7 +37,7 @@ import type {CoreServices} from './core.js';
  * in one direction, rather than a cycle. See the injection point in `core.ts`,
  * which also explains why the balance stores are hoisted above it here.
  *
- * REACHED THROUGH THE `#app-specific` ALIAS, never by path (see svelte.config.js).
+ * REACHED THROUGH THE `#app-specific` IMPORT, never by path (see the `imports` of web/package.json).
  * The framework imports `#app-specific`, so an app whose half lives elsewhere (a
  * game keeps it beside its own code) points the alias there and no framework
  * file is edited. What the alias must provide is what this module exports:
