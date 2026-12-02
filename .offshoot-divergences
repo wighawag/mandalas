@@ -80,7 +80,7 @@ web/e2e/routes.ts                               `MAIN_PAGE` is /mandala/ and its
 web/e2e/fixtures/stalling-wallet.ts             the wallet picker raced, not awaited: this app announces one wallet, so it connects with no picker
 web/e2e/tests/escape-hatch.e2e.ts               plain Playwright, not the template's `fixtures/test`, which needs the burner accounts this app's e2e does not offer
 web/e2e/tests/layout-shell.e2e.ts               plain Playwright: every assertion is geometry, no wallet state
-web/e2e/tests/overlays.e2e.ts                   plain Playwright over this app's wallet fixture and its pages
+web/e2e/tests/overlays.e2e.ts                   plain Playwright over this app's wallet fixture and its pages; without the stem's case for a page that matches no route, since its server (`ipfs-emulator --only`) serves no SPA fallback, so the app's error page never renders there
 web/test/lib/context/config.test.ts             the batch size instead of the message limit
 web/test/lib/onchain/state.test.ts              the bonding curve's reads instead of the greetings'
 web/test/lib/ui/chrome.test.ts                  Mandalas' rpc-health gate, not the template's
