@@ -3,7 +3,7 @@ import {get, readable} from 'svelte/store';
 import {
 	computeBuffer,
 	createPurchaseFlow,
-} from '$lib/ui/purchase/purchase-flow';
+} from '#lib/ui/purchase/purchase-flow.js';
 
 const INITIAL_PRICE = 1_000_000_000_000_000n; // 0.001 ETH
 const COEFFICIENT = 500_000_000_000_000n; // 0.0005 ETH per token

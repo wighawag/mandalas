@@ -1,12 +1,12 @@
 <script lang="ts">
 	import {onMount} from 'svelte';
 	import {generateBitmapDataURI, template19_bis} from 'mandalas-common';
-	import {getAppContext, route} from '$lib';
+	import {getAppContext, route} from '#lib';
 	import {goto} from '$app/navigation';
-	import {url} from '$lib/kit/paths';
-	import {createCopyToClipboard} from '$lib/core/ui/clipboard/copy-to-clipboard';
-	import CurveBar from '$lib/ui/curve/CurveBar.svelte';
-	import Button from '$lib/shadcn/ui/button/button.svelte';
+	import {url} from '#lib/kit/paths.js';
+	import {createCopyToClipboard} from '#lib/core/ui/clipboard/copy-to-clipboard.js';
+	import CurveBar from '#lib/ui/curve/CurveBar.svelte';
+	import Button from '#lib/shadcn/ui/button/button.svelte';
 	import {toast} from 'svelte-sonner';
 	import FlameIcon from '@lucide/svelte/icons/flame';
 	import CheckIcon from '@lucide/svelte/icons/check';

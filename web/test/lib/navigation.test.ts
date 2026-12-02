@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import {NAV_LINKS, foldedMenuLabel, isActivePath} from '$lib/navigation';
+import {NAV_LINKS, foldedMenuLabel, isActivePath} from '#lib/navigation.js';
 
 describe('the site navigation', () => {
 	it('lists the pages beside the MANDALAS brand, and not home itself', () => {

@@ -1,15 +1,15 @@
 import {
 	createOnchainState,
 	type OnchainStateStore,
-} from '$lib/onchain/state.js';
-import {createViewState, type ViewStateStore} from '$lib/view/index.js';
+} from '#lib/onchain/state.js';
+import {createViewState, type ViewStateStore} from '#lib/view/index.js';
 import {
 	createPurchaseFlow,
 	type PurchaseFlowStore,
-} from '$lib/ui/purchase/purchase-flow.js';
-import {RandomTokenStore} from '$lib/stores/randomTokens.js';
-import {createNFTOfStore, type NFTOfStore} from '$lib/stores/nftsof.js';
-import type {TypedDeployments} from '$lib/deployments-store.js';
+} from '#lib/ui/purchase/purchase-flow.js';
+import {RandomTokenStore} from '#lib/stores/randomTokens.js';
+import {createNFTOfStore, type NFTOfStore} from '#lib/stores/nftsof.js';
+import type {TypedDeployments} from '#lib/deployments-store.js';
 import type {CoreServices} from './core.js';
 
 /**
@@ -37,8 +37,8 @@ import type {CoreServices} from './core.js';
  * in one direction, rather than a cycle. See the injection point in `core.ts`,
  * which also explains why the balance stores are hoisted above it here.
  *
- * REACHED THROUGH THE `$app-specific` ALIAS, never by path (see svelte.config.js).
- * The framework imports `$app-specific`, so an app whose half lives elsewhere (a
+ * REACHED THROUGH THE `#app-specific` ALIAS, never by path (see svelte.config.js).
+ * The framework imports `#app-specific`, so an app whose half lives elsewhere (a
  * game keeps it beside its own code) points the alias there and no framework
  * file is edited. What the alias must provide is what this module exports:
  * `createAppContext`, `AppMembers`, `operationScope` and `MAIN_PAGE`.
@@ -122,7 +122,7 @@ export function createAppContext(core: CoreServices): AppMembers {
  * `route`. Here it is the page of one mandala; this app's navbar and home
  * page are its own and link to it from a mandala's card, so there is no
  * `homeLink`. A descendant renames or moves its main page HERE, in its own
- * `$app-specific` module, and edits no shared file. The e2e suites name the
+ * `#app-specific` module, and edits no shared file. The e2e suites name the
  * same page in `MAIN_PAGE` of `web/e2e/routes.ts`; a descendant changes both.
  */
 export const MAIN_PAGE = {
@@ -132,7 +132,7 @@ export const MAIN_PAGE = {
 
 /**
  * What this app adds to the app context. `Context` (see `./types.ts`) is the
- * framework's members plus these, read through `$app-specific`, so the framework
+ * framework's members plus these, read through `#app-specific`, so the framework
  * names no type of this app's.
  *
  * Core reads `onchainState` for refreshes and RPC health, and states what it

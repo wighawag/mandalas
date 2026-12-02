@@ -1,9 +1,9 @@
 import {describe, it, expect} from 'vitest';
 import {get, writable} from 'svelte/store';
-import {formatBalance} from '$lib/core/utils/format/balance';
-import {createViewState, PRICE_SYMBOLS} from '$lib/view';
-import type {OnchainStateStore} from '$lib/onchain/state';
-import type {Schema} from '$lib/account/AccountData';
+import {formatBalance} from '#lib/core/utils/format/balance.js';
+import {createViewState, PRICE_SYMBOLS} from '#lib/view/index.js';
+import type {OnchainStateStore} from '#lib/onchain/state.js';
+import type {Schema} from '#lib/account/AccountData.js';
 import type {FieldReadable} from 'synqable';
 
 const INITIAL_PRICE = 1_000_000_000_000_000n;

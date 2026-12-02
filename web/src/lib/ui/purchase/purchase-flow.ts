@@ -4,12 +4,12 @@ import {privateKeyToAccount} from 'viem/accounts';
 import {
 	InsufficientFundsError,
 	isUserRejectionError,
-} from '$lib/core/transaction';
+} from '#lib/core/transaction/index.js';
 import {
 	txErrorDetails,
 	txErrorSummary,
-} from '$lib/core/transaction/tx-error-summary';
-import type {Context} from '$lib/context/types';
+} from '#lib/core/transaction/tx-error-summary.js';
+import type {Context} from '#lib/context/types.js';
 
 /**
  * The Mandala being purchased. `privateKey` is not a wallet key: every Mandala

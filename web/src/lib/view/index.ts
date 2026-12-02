@@ -1,6 +1,6 @@
 import {derived, type Readable} from 'svelte/store';
-import type {CurveState, OnchainStateStore} from '$lib/onchain/state';
-import type {Schema} from '$lib/account/AccountData';
+import type {CurveState, OnchainStateStore} from '#lib/onchain/state.js';
+import type {Schema} from '#lib/account/AccountData.js';
 import type {FieldReadable} from 'synqable';
 
 /**

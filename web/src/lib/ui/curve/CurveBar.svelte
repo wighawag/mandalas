@@ -1,7 +1,7 @@
 <script lang="ts">
-	import {getAppContext} from '$lib';
-	import {formatBalance} from '$lib/core/utils/format/balance';
-	import {PRICE_SYMBOLS} from '$lib/view';
+	import {getAppContext} from '#lib';
+	import {formatBalance} from '#lib/core/utils/format/balance.js';
+	import {PRICE_SYMBOLS} from '#lib/view/index.js';
 
 	const {viewState, deployments, canReadChain} = getAppContext();
 

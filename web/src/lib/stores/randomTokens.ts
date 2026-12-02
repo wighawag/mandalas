@@ -1,7 +1,7 @@
 import {generateTokenURI, template19_bis} from 'mandalas-common';
-import {BaseStore} from '$lib/utils/stores';
+import {BaseStore} from '#lib/utils/stores.js';
 import {privateKeyToAccount} from 'viem/accounts';
-import type {TypedDeployments} from '$lib/core/connection/types';
+import type {TypedDeployments} from '#lib/core/connection/types.js';
 
 type NFT = {
 	id: string;
