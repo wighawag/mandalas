@@ -15,6 +15,19 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 WEB_DIR="$ROOT_DIR/web"
 
+# NONE OF THE DEV STACK'S OWN VALUES (the stem's rule): a shell may carry one
+# set by hand, and a process value outranks every file in ldenv. So the run
+# starts without localup's variables and without any name dev/ports.env
+# declares, read from the file: its values then apply, and this script's own
+# ports where it passes them.
+unset DEV_NODE STATE_DIR DEV_SESSION
+while IFS='=' read -r name _; do
+	case "$name" in
+		'' | \#*) ;;
+		*) unset "$name" ;;
+	esac
+done < "$ROOT_DIR/dev/ports.env"
+
 RPC_PORT="${E2E_RPC_PORT:-8545}"
 RPC_URL="http://127.0.0.1:${RPC_PORT}"
 # EXPORTED, not just local: the node, the deploy and the app build follow these,
@@ -112,7 +125,7 @@ else
 	#
 	# `setsid` puts the node in a group of its own, so cleanup can stop the whole
 	# chain without the group ever containing this script.
-	( cd "$ROOT_DIR" && exec setsid pnpm contracts:node:local --port "$RPC_PORT" >/tmp/mandalas-e2e-node.log 2>&1 ) &
+	( cd "$ROOT_DIR" && PORT_NODE="$RPC_PORT" exec setsid pnpm contracts:node:local >/tmp/mandalas-e2e-node.log 2>&1 ) &
 	STARTED_NODE=$!
 	# Wait for a group that is NOT ours: until the child has run `setsid` it is
 	# still in this script's group, and killing that would take the run down.
