@@ -1,10 +1,10 @@
 <script lang="ts">
-	import * as Dialog from '$lib/shadcn/ui/dialog/index.js';
-	import Button from '$lib/shadcn/ui/button/button.svelte';
-	import {Spinner} from '$lib/shadcn/ui/spinner/index.js';
-	import {formatBalance} from '$lib/core/utils/format/balance';
-	import {PRICE_SYMBOLS} from '$lib/view';
-	import {getAppContext} from '$lib';
+	import * as Dialog from '#lib/shadcn/ui/dialog/index.js';
+	import Button from '#lib/shadcn/ui/button/button.svelte';
+	import {Spinner} from '#lib/shadcn/ui/spinner/index.js';
+	import {formatBalance} from '#lib/core/utils/format/balance.js';
+	import {PRICE_SYMBOLS} from '#lib/view/index.js';
+	import {getAppContext} from '#lib';
 	import {computeBuffer} from './purchase-flow';
 
 	const {purchaseFlow, deployments} = getAppContext();

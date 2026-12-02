@@ -1,12 +1,12 @@
 import {readable, type Readable} from 'svelte/store';
 import type {PublicClient} from 'viem';
-import type {Account, TypedDeployments} from '$lib/core/connection/types';
+import type {Account, TypedDeployments} from '#lib/core/connection/types.js';
 import {
 	createPollingStore,
 	type PollingStore,
 	type PollingStatus,
 	type PollingValue,
-} from '$lib/core/connection/polling-store';
+} from '#lib/core/connection/polling-store.js';
 
 function fixURI(uri?: string): string {
 	if (!uri) {

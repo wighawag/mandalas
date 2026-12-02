@@ -1,12 +1,12 @@
 <script lang="ts">
 	import {onMount} from 'svelte';
-	import {getAppContext, route} from '$lib';
-	import {formatError} from '$lib/core/utils/format/error';
-	import {truncateHex} from '$lib/core/utils/format';
-	import {createCopyToClipboard} from '$lib/core/ui/clipboard/copy-to-clipboard';
-	import CurveBar from '$lib/ui/curve/CurveBar.svelte';
-	import Button from '$lib/shadcn/ui/button/button.svelte';
-	import {Spinner} from '$lib/shadcn/ui/spinner/index.js';
+	import {getAppContext, route} from '#lib';
+	import {formatError} from '#lib/core/utils/format/error.js';
+	import {truncateHex} from '#lib/core/utils/format/index.js';
+	import {createCopyToClipboard} from '#lib/core/ui/clipboard/copy-to-clipboard.js';
+	import CurveBar from '#lib/ui/curve/CurveBar.svelte';
+	import Button from '#lib/shadcn/ui/button/button.svelte';
+	import {Spinner} from '#lib/shadcn/ui/spinner/index.js';
 	import CheckIcon from '@lucide/svelte/icons/check';
 	import CopyIcon from '@lucide/svelte/icons/copy';
 	import DownloadIcon from '@lucide/svelte/icons/download';
