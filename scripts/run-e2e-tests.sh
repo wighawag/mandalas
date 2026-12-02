@@ -119,9 +119,10 @@ if node_is_up; then
 	echo -e "${YELLOW}It must be a dev chain with the standard test accounts funded.${NC}"
 else
 	echo -e "${GREEN}Starting hardhat node on ${RPC_URL}${NC}"
-	# --port must be passed through, otherwise the node always binds 8545 while
-	# everything else follows E2E_RPC_PORT, and the run dies on EADDRINUSE when
-	# 8545 belongs to something else.
+	# The port goes in as PORT_NODE, which node:local reads (@@PORT_NODE):
+	# otherwise the node binds dev/ports.env's port while everything else
+	# follows E2E_RPC_PORT. Not as an appended --port, which hardhat would get
+	# twice.
 	#
 	# `setsid` puts the node in a group of its own, so cleanup can stop the whole
 	# chain without the group ever containing this script.
