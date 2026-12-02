@@ -140,6 +140,16 @@ web/test/lib/view/pending-operations.test.ts
 web/test/e2e-account-claims.test.ts
 
 # ---------------------------------------------------------------------------
+# THE FRESH-CHAIN-ID SMOKE SUITE (local-dev LD9). Upstream it connects the
+# BURNER through the stem's `connectedPage` fixture and runs only in a run on
+# a fresh chain id (its own Playwright project). This repo's e2e runs no burner
+# (`PUBLIC_USE_BURNER_WALLET` is pinned empty in scripts/run-e2e-tests.sh) and
+# injects its own wallet (e2e/fixtures/wallet.ts), which is fixed to chain
+# 31337, so the suite cannot connect here as written. Taking it back means that
+# wallet following the node's id first. The e2e pin of DEV_CHAIN_ID is kept.
+web/e2e/tests/dev-chain-id.e2e.ts
+
+# ---------------------------------------------------------------------------
 # THE LAN PACKAGE (`nix build .#lan`, ethereum-lan-node's lib.mkRockethGame).
 # The LAN box is for games played at tables, and mandalas is an NFT collection,
 # not a table game, so it does not go on one: these two files are what turns
