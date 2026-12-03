@@ -19,8 +19,11 @@ WEB_DIR="$ROOT_DIR/web"
 # set by hand, and a process value outranks every file in ldenv. So the run
 # starts without localup's variables and without any name dev/ports.env
 # declares, read from the file: its values then apply, and this script's own
-# ports where it passes them.
-unset DEV_NODE STATE_DIR DEV_SESSION
+# ports where it passes them. Nor ldenv's own: LDENV_CONTEXT and MODE (set
+# when this runs under an ldenv or ldrun with a mode, they would give that mode
+# to every ldenv below) and LDENV_EXTRA_FILES (set in a shell, it replaces the
+# packages' extra files).
+unset DEV_NODE STATE_DIR DEV_SESSION LDENV_CONTEXT MODE LDENV_EXTRA_FILES
 while IFS='=' read -r name _; do
 	case "$name" in
 		'' | \#*) ;;
