@@ -48,7 +48,7 @@ pnpm-workspace.yaml                             the common library in the worksp
 scripts/run-e2e-tests.sh                        Mandalas' own e2e script: its chain, its deploy, its mint and burn suites, and a build with no burner wallet (its one injected wallet)
 
 # The contracts: MandalaToken as deployed
-contracts/.env                                  the dev faucet's claim covers a mint's price and its buffer; no ANVIL_ARGS, anvil automining as its hardhat `local` network does
+contracts/.env                                  the dev faucet's claim covers a mint's price and its buffer; an empty ANVIL_ARGS, anvil automining as its hardhat `local` network does
 contracts/hardhat.config.ts                     solc 0.7.1, MandalaToken's compiler, and no external artifacts
 contracts/package.json                          Mandalas' names, OpenZeppelin 3.4.2 as deployed, the common library and the contract test suite
 contracts/rocketh/config.ts                     the expected worst gas price, and the local chain mining every deploy at once
