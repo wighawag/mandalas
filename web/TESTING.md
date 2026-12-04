@@ -17,7 +17,7 @@ Unit tests run in isolation and test individual functions, stores, and component
 End-to-end tests run against the full application with a real Ethereum node.
 
 - **Location**: `e2e/tests/` directory
-- **Pattern**: `**/*.e2e.ts`
+- **Pattern**: `**/*.spec.ts` (this repo's own suites) and `**/*.e2e.ts` (the suites inherited from the template)
 - **Framework**: [Playwright](https://playwright.dev/)
 
 ## Running Tests
@@ -50,7 +50,7 @@ pnpm test:e2e:headed
 pnpm test:e2e:dev-chain-id
 ```
 
-The run on an in-range dev chain id (`313370000000001`) instead of 31337: the node starts on that id, the app is built WITH the burner wallet, and only `e2e/tests/dev-chain-id.e2e.ts` runs, sending through the burner over EIP-6963. The default run leaves that suite out.
+This runs on an in-range dev chain id (`313370000000001`) instead of 31337: the node starts on that id, the app is built WITH the burner wallet, and only `e2e/tests/dev-chain-id.e2e.ts` runs, sending through the burner over EIP-6963. The default run leaves that suite out.
 
 This repo has no real-wallet run: the template's MetaMask suite (`test:e2e:wallets`) is not carried, since this repo's e2e script and Playwright config are its own.
 
@@ -121,7 +121,7 @@ test('mint', async ({page}) => {
 });
 ```
 
-The suites inherited from the template (`*.e2e.ts`) keep the template's `e2e/fixtures/test.ts`.
+Most suites inherited from the template (`*.e2e.ts`) are plain Playwright too, some over `e2e/fixtures/wallet.ts`; `account-panel.e2e.ts` and `wallet-unresponsive.e2e.ts` keep the template's `e2e/fixtures/test.ts`.
 
 ## Writing Tests
 
@@ -235,8 +235,8 @@ The workflow includes:
 
 ### Artifacts
 
-- Playwright HTML report is uploaded for all runs
-- Test traces are uploaded on failure for debugging
+- The `web/playwright-report/` folder is uploaded for all runs, though CI runs Playwright with the `list` reporter, which writes no HTML report there
+- `web/test-results/` (traces, videos) is uploaded on failure for debugging
 
 ## Troubleshooting
 
