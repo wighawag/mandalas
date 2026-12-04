@@ -58,6 +58,7 @@ contracts/test/js/utils/index.ts                the fixtures deploy MandalaToken
 
 # The web package
 web/.env                                        the ENS node Mandalas reads names from
+web/TESTING.md                                  the guide to this repo's own e2e (its script, fixtures, timeouts, no real-wallet run), not the template's; `web/test/testing-doc.test.ts` holds it to the scripts and paths this repo has
 web/package.json                                Mandalas' name and AGPL-3.0 licence, the common library, tsx, and its serve port; not the real-wallet run (`test:e2e:wallets`, dappwright), which its own e2e script does not have
 web/playwright.config.ts                        Mandalas' own e2e config: its mint and burn suites, its port
 web/src/web-config.json                         the brand: Mandalas' name, description, URLs and identity links
