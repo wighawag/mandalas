@@ -37,7 +37,7 @@ The smart contract implements:
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (v18+)
+- [Node.js](https://nodejs.org/) (v24+)
 - [pnpm](https://pnpm.io/) (v8+)
 
 ### Installation
