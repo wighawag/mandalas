@@ -17,7 +17,7 @@ Unit tests run in isolation and test individual functions, stores, and component
 End-to-end tests run against the full application with a real Ethereum node.
 
 - **Location**: `e2e/tests/` directory
-- **Pattern**: `**/*.spec.ts` (this repo's own suites) and `**/*.e2e.ts` (the suites inherited from the template)
+- **Pattern**: `**/*.spec.ts` and `**/*.e2e.ts` (this repo's own suites use either; the ones inherited from the template are `*.e2e.ts`)
 - **Framework**: [Playwright](https://playwright.dev/)
 
 ## Running Tests
@@ -97,7 +97,7 @@ Because it runs in the checkout, it writes the same files a running `pnpm start`
 
 ### Test Fixtures
 
-This repo's own suites (`*.spec.ts`, the mint and burn flows) are plain Playwright over three fixtures:
+This repo's own suites (the mint and burn flows, `*.spec.ts`, and `wallet-page.e2e.ts`) are plain Playwright over three fixtures:
 
 - `e2e/fixtures/wallet.ts`: `installWallet(page)` injects one EIP-1193 wallet (announced over EIP-6963) that signs with a funded test account on the node; `chooseWallet(page)` picks it; `walletCalls(page)` and `setRejectTransaction(page, true)` observe and steer it
 - `e2e/fixtures/chain.ts`: `useChainSnapshot()` snapshots the chain before each test and reverts after it, so every test starts from the same freshly deployed chain
@@ -121,7 +121,7 @@ test('mint', async ({page}) => {
 });
 ```
 
-Most suites inherited from the template (`*.e2e.ts`) are plain Playwright too, some over `e2e/fixtures/wallet.ts`; `account-panel.e2e.ts` and `wallet-unresponsive.e2e.ts` keep the template's `e2e/fixtures/test.ts`.
+Most suites inherited from the template (`*.e2e.ts`) are plain Playwright too (`overlays.e2e.ts` over `e2e/fixtures/wallet.ts`); `account-panel.e2e.ts` and `wallet-unresponsive.e2e.ts` keep the template's `e2e/fixtures/test.ts`.
 
 ## Writing Tests
 
