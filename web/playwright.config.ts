@@ -58,9 +58,12 @@ export default defineConfig({
 	projects: process.env.E2E_DEV_CHAIN_ID
 		? [
 				{
-					name: 'dev-chain-id',
-					testMatch: '**/dev-chain-id.e2e.ts',
-					use: {...devices['Desktop Chrome']},
+					name: 'real-wallets',
+					testDir: './e2e/wallets',
+					fullyParallel: false,
+					// MetaMask's own UI is in the loop: a send is a popup, a
+					// confirmation and a block.
+					timeout: 180_000,
 				},
 			]
 		: [

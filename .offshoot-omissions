@@ -151,3 +151,7 @@ web/test/e2e-account-claims.test.ts
 # and its `pnpmDepsHash` needs no recomputing here any more.
 flake.nix
 flake.lock
+
+# The real-wallet suite (jolly-roger main's LD14): it runs only in the real-wallet
+# mode of the template's e2e script, which Mandalas' own script does not have.
+web/e2e/wallets

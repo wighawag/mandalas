@@ -1,16 +1,20 @@
 {
   "name": "mandalas",
   "lan": {
-    "pnpmDepsHash": "sha256-bgP8X5FBAOsYf/r5nlycyTIGgCqADsTdCv1pHKT+4bQ="
+    "pnpmDepsHash": "sha256-GP4qh67/Kj5u8eZQJa9omhkQ8BButqsrwCza0ThHQUg="
   },
   "version": "0.0.1",
   "description": "Mandalas",
   "private": true,
-  "packageManager": "pnpm@10.28.1",
+  "license": "AGPL-3.0-only",
+  "packageManager": "pnpm@11.29.0",
+  "engines": {
+    "node": ">=24"
+  },
   "devDependencies": {
     "mandalas-contracts": "workspace:*",
     "expand-vars": "^0.1.0",
-    "ldenv": "^0.8.1",
+    "ldenv": "^0.10.0",
     "localup": "^0.1.1",
     "localup-ethereum": "^0.1.0",
     "pinnace": "0.17.0",
@@ -64,6 +68,9 @@
     "---------------------- RUN FULL LOCAL SETUP ----------------------": "",
     "zellij": "node dev/session.mjs attach || ldrun -d localhost node dev/session.mjs new dev/zellij.kdl",
     "test": "pnpm contracts:test",
+    "verify": "pnpm --filter ./web check && pnpm --filter ./web test:unit && pnpm --filter ./contracts typescript && pnpm test",
+    "-- 'verify' is what a green tree means; Mandalas' own CI --------------": "",
+    "-- (.github/workflows/test.yml) runs these checks and the e2e ----------": "",
     "test:unit": "pnpm --filter ./web test:unit -- --run",
     "test:e2e": "pnpm --filter ./web test:e2e",
     "stop": "node dev/session.mjs stop",

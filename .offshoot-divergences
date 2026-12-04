@@ -40,23 +40,25 @@
 
 # The repo's identity, documents and workspace
 README.md                                       Mandalas' README: the project, its bonding curve and how to run it
+LICENSE                                         Mandalas' licence, AGPL-3.0 (the template's is MIT)
+.github/workflows/test.yml                      Mandalas' own CI: its contracts build, the web unit tests, its own e2e and the contract tests
 .gitignore                                      a scratch `tmp` folder
 .offshoot-omissions                             this app's own omissions: the greetings demo and its contract, the template's browser suites it replaced, the LAN package
-package.json                                    Mandalas' name, version and workspace scripts (the common library)
+package.json                                    Mandalas' name, version, AGPL-3.0 licence and workspace scripts (the common library)
 pnpm-lock.yaml                                  the lockfile of Mandalas' own packages and dependencies
-pnpm-workspace.yaml                             the common library in the workspace, an optional native addon removed
+pnpm-workspace.yaml                             the common library in the workspace, an optional native addon removed, protobufjs' install script skipped (pinnace's)
 scripts/run-e2e-tests.sh                        Mandalas' own e2e script: its chain, its deploy, its mint and burn suites, and a build with no burner wallet (its one injected wallet)
 
 # The contracts: MandalaToken as deployed
 contracts/.env                                  the dev faucet's claim covers a mint's price and its buffer; an empty ANVIL_ARGS, anvil automining as its hardhat `local` network does
 contracts/hardhat.config.ts                     solc 0.7.1, MandalaToken's compiler, and no external artifacts
-contracts/package.json                          Mandalas' names, OpenZeppelin 3.4.2 as deployed, the common library and the contract test suite
+contracts/package.json                          Mandalas' names, OpenZeppelin 3.4.2 as deployed, the common library and the contract test suite; its AGPL-3.0 licence
 contracts/rocketh/config.ts                     the expected worst gas price, and the local chain mining every deploy at once
 contracts/test/js/utils/index.ts                the fixtures deploy MandalaToken with its bonding curve
 
 # The web package
 web/.env                                        the ENS node Mandalas reads names from
-web/package.json                                Mandalas' name, the common library, tsx, and its serve port
+web/package.json                                Mandalas' name and AGPL-3.0 licence, the common library, tsx, and its serve port; not the real-wallet run (`test:e2e:wallets`, dappwright), which its own e2e script does not have
 web/playwright.config.ts                        Mandalas' own e2e config: its mint and burn suites, its port
 web/src/web-config.json                         the brand: Mandalas' name, description, URLs and identity links
 web/static/icon.svg                             Mandalas' mark
