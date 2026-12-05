@@ -29,6 +29,7 @@ minimumReleaseAgeExclude:
   - "@etherkit/*"
   - "@etherplay/*"
   - "@fuzd/*"
+  - "@ghostrun/*"
   - "@ldenv/*"
   - "@missiv/*"
   - "@observator/*"
@@ -50,6 +51,7 @@ minimumReleaseAgeExclude:
   - faucet-server
   - faucet-server-app
   - fuzd
+  - ghostrun
   - hardhat-deploy
   - hardhat-external-artifacts
   - ipfs-gateway-emulator
