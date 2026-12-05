@@ -32,8 +32,8 @@
     "format": "pnpm -r format",
     "format:check": "pnpm -r format:check",
     "---------------------- common lib ----------------------": "compile the common library",
-    "common:dev": "pnpm run --filter ./common-lib dev",
-    "common:build": "pnpm run --filter ./common-lib build",
+    "common:dev": "grun --filter ./common-lib dev",
+    "common:build": "grun --filter ./common-lib build",
     "---------------------- contracts ----------------------": "compile and deploy smart contracts",
     "contracts:node:local": "ldrun grun --filter ./contracts node:local",
     "contracts:node:purgatory": "grun --filter ./contracts node:purgatory",
@@ -50,7 +50,7 @@
     "contracts:compile:watch": "ldrun grun --filter ./contracts compile:watch",
     "contracts:build:watch": "ldrun grun --filter ./contracts typescript:watch",
     "contracts:build": "ldrun pnpm --filter ./contracts compile ~~ pnpm --filter ./contracts typescript ~~ pnpm --filter ./contracts export @@MODE --ts ../web/src/lib/deployments.ts @@",
-    "contracts:export": "pnpm --filter ./contracts export @@MODE @@",
+    "contracts:export": "grun --filter ./contracts export @@MODE @@",
     "---------------------- WEB ----------------------": "",
     "web:dev": "grun --filter ./web dev",
     "web:build": "grun --filter ./web build",
@@ -73,7 +73,7 @@
     "-- 'verify' is what a green tree means; Mandalas' own CI --------------": "",
     "-- (.github/workflows/test.yml) runs the unit, e2e and contract tests --": "",
     "test:unit": "pnpm --filter ./web test:unit -- --run",
-    "test:e2e": "pnpm --filter ./web test:e2e",
+    "test:e2e": "grun --filter ./web test:e2e",
     "stop": "node dev/session.mjs stop",
     "start": "pnpm zellij"
   }
