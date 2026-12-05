@@ -1,7 +1,7 @@
 {
   "name": "mandalas",
   "lan": {
-    "pnpmDepsHash": "sha256-fodnZjC8AU9roJRvOZUS8Ap3FWSTNlVf18v1ggzx/Dg="
+    "pnpmDepsHash": "sha256-snk9BqHx2TJ6cpD1wSL00JCkwyEYY4rKJjAmDuSsL2Y="
   },
   "version": "0.0.1",
   "description": "Mandalas",
@@ -14,7 +14,8 @@
   "devDependencies": {
     "mandalas-contracts": "workspace:*",
     "expand-vars": "^0.1.0",
-    "ldenv": "^0.10.0",
+    "ghostrun": "^0.1.0",
+    "ldenv": "^0.10.1",
     "localup": "^0.1.1",
     "localup-ethereum": "^0.1.0",
     "pinnace": "0.17.0",
