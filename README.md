@@ -56,6 +56,8 @@ Installing also generates `web/src/lib/deployments.ts` from the deployment recor
 pnpm start
 ```
 
+`pnpm start` needs [Zellij](https://zellij.dev/); the app is then at <http://localhost:5173>, and `pnpm stop` closes the session. [`dev/README.md`](dev/README.md) says more about the dev stack: the ports and how to move them, several checkouts side by side with `pnpm localup start`, and what to do when a browser wallet signs with a stale nonce after the local chain restarted.
+
 ### Testing
 
 ```bash
@@ -63,6 +65,8 @@ pnpm start
 pnpm contracts:test
 
 ```
+
+`pnpm verify` is what a green tree means (the web app's type check and unit tests, the contracts' types and tests). In a fresh clone, run `node scripts/fetch-stems.mjs` once before it: one of its tests compares this repository with the template it grows from ([jolly-roger](https://github.com/wighawag/jolly-roger)), and fails until that has been fetched. [`TEMPLATE-TREE-NODE.md`](TEMPLATE-TREE-NODE.md) says how this repository takes an update from the template, and [`TEMPLATE-TREE.md`](TEMPLATE-TREE.md) what it inherits.
 
 ### Building
 
