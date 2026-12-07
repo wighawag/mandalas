@@ -1,8 +1,5 @@
 {
   "name": "mandalas",
-  "lan": {
-    "pnpmDepsHash": "sha256-5L79qC8IWq4zR1ZKyBL9I517+5jLhF9HAu7IkG5oTzc="
-  },
   "version": "0.0.1",
   "description": "Mandalas",
   "private": true,
