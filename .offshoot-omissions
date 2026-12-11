@@ -91,6 +91,10 @@ contracts/test/solidity
 # template's sepolia records", not "nothing may ever live here".
 contracts/deployments/sepolia
 
+# And the template's sepolia build configuration, for the same reason: this repo
+# has no sepolia build (it turns the template's indexer switch off there).
+web/.env.sepolia
+
 # ---------------------------------------------------------------------------
 # THE TEMPLATE'S BROWSER SUITE, and this is the group to read carefully, because
 # it is PART replacement and PART gap and the two must not be blurred.
