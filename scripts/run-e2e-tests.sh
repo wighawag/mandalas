@@ -58,6 +58,9 @@ export MNEMONIC="$TEST_MNEMONIC"
 # web/.env.localhost without editing it.
 export ETH_NODE_URI_localhost="$RPC_URL"
 export PUBLIC_NODE_URL="$RPC_URL"
+# And the node a stale wallet nonce is checked against when the app has no RPC of
+# its own: unused here, but never another project's node.
+export PUBLIC_DEV_NODE_URL="$RPC_URL"
 
 # NO BURNER WALLET in the e2e build, while `pnpm start` keeps it.
 #
