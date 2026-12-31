@@ -12,6 +12,7 @@ const COEFFICIENT = 500_000_000_000_000n;
 const config = {
 	initialPrice: INITIAL_PRICE,
 	linearCoefficient: COEFFICIENT,
+	notFoundYetMs: 60_000,
 };
 
 /** Minimal onchainState stub: createViewState only reads subscribe + status. */
@@ -85,6 +86,28 @@ describe('createViewState (mandalas curve)', () => {
 		expect(v.curve.currentPrice).toBe(5n * COEFFICIENT + INITIAL_PRICE);
 		expect(v.curve.pending).toBe(true);
 		expect(v.curve.pendingMints).toBe(1);
+	});
+
+	it('counts a mint the node has not heard of yet, and not for ever', () => {
+		const sent = (msAgo: number) =>
+			get(
+				createViewState({
+					onchainState: stubOnchainState({
+						step: 'Loaded',
+						supply: 4n,
+						currentPrice: 4n * COEFFICIENT + INITIAL_PRICE,
+					}),
+					operations: stubOperations({
+						'1': {
+							...op('mint', {inclusion: 'NotFound'}),
+							attempts: [{broadcastTimestampMs: Date.now() - msAgo}],
+						},
+					}),
+					config,
+				}),
+			);
+		expect(sent(5_000)).toMatchObject({curve: {supply: 5n, pendingMints: 1}});
+		expect(sent(90_000)).toMatchObject({curve: {supply: 4n, pendingMints: 0}});
 	});
 
 	it('rolls supply back for a pending burn', () => {

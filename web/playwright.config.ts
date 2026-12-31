@@ -55,6 +55,10 @@ export default defineConfig({
 	// node on that id and builds with the burner; see `test:e2e:dev-chain-id`)
 	// runs ONLY the suite written for a fresh chain id. The default run leaves
 	// that suite out.
+	//
+	// A run that sets E2E_AUTO_ACCOUNT (`pnpm test:e2e:auto-account`) is on a
+	// build whose players are given an account (PUBLIC_AUTO_ACCOUNT), and runs
+	// ONLY the suite about that.
 	projects: process.env.E2E_DEV_CHAIN_ID
 		? [
 				{
@@ -63,13 +67,21 @@ export default defineConfig({
 					use: {...devices['Desktop Chrome']},
 				},
 			]
-		: [
-				{
-					name: 'chromium',
-					testIgnore: '**/dev-chain-id.e2e.ts',
-					use: {...devices['Desktop Chrome']},
-				},
-			],
+		: process.env.E2E_AUTO_ACCOUNT
+			? [
+					{
+						name: 'auto-account',
+						testMatch: '**/auto-account.e2e.ts',
+						use: {...devices['Desktop Chrome']},
+					},
+				]
+			: [
+					{
+						name: 'chromium',
+						testIgnore: ['**/dev-chain-id.e2e.ts', '**/auto-account.e2e.ts'],
+						use: {...devices['Desktop Chrome']},
+					},
+				],
 	// An ARRAY: this repo's own server, plus the three `ipfs-gateway-emulator`
 	// servers the inherited service worker gateway suite
 	// (e2e/tests/service-worker-gateway.e2e.ts) navigates to. Ports come from

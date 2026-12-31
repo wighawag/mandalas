@@ -2,6 +2,7 @@ import {
 	createOnchainState,
 	type OnchainStateStore,
 } from '#lib/onchain/state.js';
+import {notFoundYetMs} from '#lib/account/not-found-yet.js';
 import {createViewState, type ViewStateStore} from '#lib/view/index.js';
 import {
 	createPurchaseFlow,
@@ -86,7 +87,10 @@ export function createAppContext(core: CoreServices): AppMembers {
 	const viewState = createViewState({
 		onchainState,
 		operations: accountData.watchField('operations'),
-		config,
+		config: {
+			...config,
+			notFoundYetMs: notFoundYetMs(deployments.get().chain),
+		},
 	});
 
 	// The browse grid generates candidate Mandalas locally (each id is a keypair)

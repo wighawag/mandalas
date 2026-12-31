@@ -1,6 +1,7 @@
 import {derived, type Readable} from 'svelte/store';
 import type {CurveState, OnchainStateStore} from '#lib/onchain/state.js';
 import type {Schema} from '#lib/account/AccountData.js';
+import {operationsAsShown} from '#lib/account/not-found-yet.js';
 import type {FieldReadable} from 'synqable';
 
 /**
@@ -78,12 +79,17 @@ export function createViewState(params: {
 	config: {
 		initialPrice: bigint;
 		linearCoefficient: bigint;
+		/** How long an operation not found is still on its way (`notFoundYetMs`). */
+		notFoundYetMs: number;
 	};
 }): ViewStateStore {
 	const {onchainState, operations, config} = params;
 
 	const _mainStore = derived(
-		[{subscribe: onchainState.subscribe}, operations],
+		[
+			{subscribe: onchainState.subscribe},
+			operationsAsShown(operations, config.notFoundYetMs),
+		],
 		([$onchainState, $operations]): ViewStateValue => {
 			if ($onchainState.step === 'Unloaded') {
 				return {step: 'Unloaded'};
